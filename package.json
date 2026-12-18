@@ -14,7 +14,7 @@
     "notices:check": "node scripts/generate-third-party-notices.mjs --check"
   },
   "devDependencies": {
-    "@types/node": "^26.5.1",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   },
   "engines": {
