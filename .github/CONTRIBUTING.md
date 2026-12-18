@@ -50,7 +50,7 @@ All new code should have offline deterministic tests. Do not write tests that re
 ## Code guidelines
 
 - Follow the existing code style (ESM, no bundler, direct `node:` built-ins).
-- Run `npx tsc --noEmit` before submitting — no type errors.
+- Run `npm run typecheck` before submitting — no type errors.
 - Keep network calls in `health.js` behind `fetchWithTimeout` — no raw `fetch()` calls without a timeout.
 - Validate all user-supplied package names with `assertPackageName` before any network call.
 - Do not use `Promise.all` for unbounded lists of network tasks — use `withConcurrency`.
@@ -81,7 +81,7 @@ All new code should have offline deterministic tests. Do not write tests that re
 
 ## Adding a new MCP tool
 
-1. Register the tool in `mcp/src/index.ts` with a Zod schema.
+1. Register the tool in `packages/mcp/src/index.ts` with a Zod schema.
 2. Wrap the tool body in `withToolTimeout`.
 3. Call `checkRateLimit()` at the top.
 4. Call `assertPackageName` on any package name parameter.

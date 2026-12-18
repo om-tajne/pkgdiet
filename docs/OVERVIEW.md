@@ -77,6 +77,7 @@ The Model Context Protocol integration (`npx pkgdiet mcp`) connects MCP-compatib
 2. **`check_dependencies`**: Evaluates up to 50 package names with bounded concurrency.
 3. **`suggest_alternative`**: Queries the curated replacement dataset.
 4. **`get_policy`**: Returns the effective local policy and validation result.
+5. **`explain_verdict`**: Returns an in-depth explanation of a package verdict and scoring breakdown.
 
 MCP guidance is read-only and advisory; the CI gate independently verifies dependency changes.
 
