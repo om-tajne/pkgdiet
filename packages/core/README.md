@@ -106,7 +106,7 @@ console.log(parsed.packages);   // [{ name: 'request', version: null }]
 ## 🔗 Documentation & Links
 
 * **GitHub Repository:** [om-tajne/pkgdiet](https://github.com/om-tajne/pkgdiet)
-* **Architecture Specifications:** [ARCHITECTURE.md](https://github.com/om-tajne/pkgdiet/blob/main/ARCHITECTURE.md)
+* **Architecture Specifications:** [OVERVIEW.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/OVERVIEW.md)
 * **Threat Model:** [THREAT-MODEL.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/THREAT-MODEL.md)
 * **Policy Reference:** [POLICY.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/POLICY.md)
 * **License:** [MIT](https://github.com/om-tajne/pkgdiet/blob/main/LICENSE)

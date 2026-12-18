@@ -209,16 +209,16 @@ npx pkgdiet agent-setup --detect
 
 * **Advisory Tooling:** PkgDiet is open-source software provided under the [MIT License](https://github.com/om-tajne/pkgdiet/blob/main/LICENSE). It evaluates publicly available npm metadata and local project configurations according to user-defined policy. It provides advisory analysis only and does not constitute formal legal, cybersecurity, compliance, or procurement advice.
 * **Nominative Fair Use & Trademarks:** All third-party trademarks, product names, logos, and brands (including **npm**, **GitHub**, **GitHub Copilot**, **Claude / Claude Code**, **Cursor**, **Windsurf**, **Cline**, **Codex / OpenAI**, and **Google**) are the property of their respective owners. Their mention in this repository is strictly for integration identification and compatibility under nominative fair use. No affiliation, endorsement, sponsorship, or partnership is claimed or implied.
-* **Local-First Privacy:** PkgDiet operates locally via stdio and local caching. It does not inspect, collect, or transmit proprietary codebase source code or credentials. For full terms, see [`LEGAL.md`](https://github.com/om-tajne/pkgdiet/blob/main/LEGAL.md).
+* **Local-First Privacy:** PkgDiet operates locally via stdio and local caching. It does not inspect, collect, or transmit proprietary codebase source code or credentials. For full terms, see [`LEGAL.md`](https://github.com/om-tajne/pkgdiet/blob/main/docs/legal/LEGAL.md).
 
 ---
 
 ## 🔗 Documentation & Links
 
-* **Legal & Privacy Notice:** [LEGAL.md](https://github.com/om-tajne/pkgdiet/blob/main/LEGAL.md)
+* **Legal & Privacy Notice:** [LEGAL.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/legal/LEGAL.md)
 
 * **GitHub Repository:** [om-tajne/pkgdiet](https://github.com/om-tajne/pkgdiet)
-* **Architecture Guide:** [ARCHITECTURE.md](https://github.com/om-tajne/pkgdiet/blob/main/ARCHITECTURE.md)
+* **Architecture Guide:** [OVERVIEW.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/OVERVIEW.md)
 * **Security & Threat Model:** [THREAT-MODEL.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/THREAT-MODEL.md)
 * **Enterprise Adoption:** [ENTERPRISE-ADOPTION.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/ENTERPRISE-ADOPTION.md)
 * **MCP Integration Guide:** [MCP.md](https://github.com/om-tajne/pkgdiet/blob/main/docs/MCP.md)

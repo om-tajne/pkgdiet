@@ -29,7 +29,6 @@ pkgdiet/
 ├── package.json                  ← workspaces: packages/*
 ├── package-lock.json             ← committed; required for npm ci
 ├── tsconfig.json                 ← project references (core, mcp, cli)
-├── tsconfig.base.json            ← shared TypeScript compiler options
 ├── action.yml                    ← GitHub composite action
 ├── server.json                   ← official MCP Registry manifest
 ├── smithery.yaml                 ← Smithery MCP directory metadata
@@ -43,14 +42,17 @@ pkgdiet/
 ├── templates/                    ← Starter policies, workflows, agent configs
 ├── docs/
 │   ├── README.md                 ← Documentation index
+│   ├── OVERVIEW.md               ← High-level architecture overview
 │   ├── architecture.md           ← this file
 │   ├── CI.md                     ← GitHub Action and CLI CI reference
 │   ├── INTEGRATIONS.md           ← agent support matrix
 │   ├── MCP.md                    ← MCP tools reference
 │   ├── POLICY.md                 ← .pkgdietrc.json schema
 │   ├── THREAT-MODEL.md           ← threat vectors and data flows
+│   ├── legal/                    ← LEGAL.md & THIRD_PARTY_NOTICES.md
 │   └── integrations/             ← per-agent & CI integration guides
 └── packages/
+    ├── tsconfig.base.json        ← shared TypeScript compiler options
     ├── core/                     ← @pkgdiet/core
     ├── mcp/                      ← @pkgdiet/mcp
     ├── cli/                      ← pkgdiet

@@ -65,7 +65,7 @@ All new code should have offline deterministic tests. Do not write tests that re
 - [ ] Docs check passes (`node scripts/check-docs.mjs`)
 - [ ] No `workspace:` or `file:` specifiers in `packages/*/package.json` dependencies
 - [ ] README updated if a command or feature changed
-- [ ] `CHANGELOG.md` entry added under `[Unreleased]`
+- [ ] `docs/CHANGELOG.md` entry added under `[Unreleased]`
 
 ---
 

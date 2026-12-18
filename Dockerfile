@@ -11,7 +11,8 @@ COPY packages/cli/package.json packages/cli/package.json
 COPY packages/ai-tool/package.json packages/ai-tool/package.json
 RUN npm ci --ignore-scripts
 
-COPY tsconfig.json tsconfig.base.json ./
+COPY tsconfig.json ./
+COPY packages/tsconfig.base.json packages/tsconfig.base.json
 COPY packages/core packages/core
 COPY packages/mcp packages/mcp
 COPY packages/cli packages/cli

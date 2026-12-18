@@ -52,4 +52,4 @@ The supported security surface does not include any hosted PkgDiet service.
 - **Vulnerability Data:** OSV coverage is inherently incomplete; in `securityMode: "fail-closed"`, PkgDiet blocks when verification is unreachable.
 - **Cache Integrity:** Local cache integrity detects accidental corruption and unsophisticated modification, not an attacker with filesystem write access.
 
-See [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) for the complete threat model, data flow matrix, and residual risk analysis.
+See [docs/THREAT-MODEL.md](../docs/THREAT-MODEL.md) for the complete threat model, data flow matrix, and residual risk analysis.

@@ -3,7 +3,7 @@
 Central index for PkgDiet architecture, policy configuration, MCP server setup, CI enforcement, and AI agent integrations.
 
 ## Core Reference
-- [Architecture Overview](../ARCHITECTURE.md) — High-level v2.0.2 system design and data flow
+- [Architecture Overview](OVERVIEW.md) — High-level v2.0.2 system design and data flow
 - [Technical Architecture](architecture.md) — Monorepo layout, scoring model, and module map
 - [Policy Reference](POLICY.md) — `.pkgdietrc.json` schema, thresholds, and environment overlays
 - [MCP Guide](MCP.md) — MCP tools, schemas, rate limits, and privacy behavior
@@ -36,8 +36,11 @@ Central index for PkgDiet architecture, policy configuration, MCP server setup, 
 - [AWS CodeBuild MCP (Design)](integrations/aws-codebuild-mcp.md)
 
 ## Legal & Contributor Docs
-- [Legal & Privacy Notice](../LEGAL.md)
-- [Security Policy](../SECURITY.md)
-- [Contributing Guide](../CONTRIBUTING.md)
+- [Legal & Privacy Notice](legal/LEGAL.md)
+- [Third-Party Notices](legal/THIRD_PARTY_NOTICES.md)
+- [Changelog](CHANGELOG.md)
+- [Security Policy](../.github/SECURITY.md)
+- [Contributing Guide](../.github/CONTRIBUTING.md)
+- [Code of Conduct](../.github/CODE_OF_CONDUCT.md)
 - [Interface Style Guide](STYLE_GUIDE.md)
 - [AI Platform Integration Proposal](VENDOR-PACKET.md)

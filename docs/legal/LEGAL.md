@@ -73,10 +73,10 @@ operator. The licenses of PkgDiet's own production dependencies are listed in
 ## Warranty and liability
 
 PkgDiet is provided "as is", without warranty of any kind, as stated in the MIT
-[LICENSE](LICENSE). Verdicts may be wrong (false positives and false negatives), data
+[LICENSE](../../LICENSE). Verdicts may be wrong (false positives and false negatives), data
 sources may be unavailable or incorrect, and nothing here is a guarantee that a package
 is free of vulnerabilities or malicious code. Report suspected vulnerabilities in
-PkgDiet privately as described in [SECURITY.md](SECURITY.md).
+PkgDiet privately as described in [SECURITY.md](../../.github/SECURITY.md).
 
 ## Costs and third parties
 

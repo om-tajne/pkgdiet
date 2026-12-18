@@ -243,17 +243,17 @@ When your AI coding agent connects to PkgDiet, it gains access to 5 read-only to
 
 * **Advisory Tooling:** PkgDiet is open-source software provided under the [MIT License](LICENSE). It evaluates publicly available npm metadata and local project configurations according to user-defined policy. It provides advisory analysis only and does not constitute formal legal, cybersecurity, compliance, or procurement advice.
 * **Nominative Fair Use & Trademarks:** All third-party trademarks, product names, logos, and brands (including **npm**, **GitHub**, **GitHub Copilot**, **Claude / Claude Code**, **Cursor**, **Windsurf**, **Cline**, **Codex / OpenAI**, and **Google**) are the property of their respective owners. Their mention in this repository is strictly for integration identification and compatibility under nominative fair use. No affiliation, endorsement, sponsorship, or partnership is claimed or implied.
-* **Local-First Privacy:** PkgDiet operates locally via stdio and local caching. It does not inspect, collect, or transmit proprietary codebase source code or credentials. For full terms, see [`LEGAL.md`](LEGAL.md).
+* **Local-First Privacy:** PkgDiet operates locally via stdio and local caching. It does not inspect, collect, or transmit proprietary codebase source code or credentials. For full terms, see [`docs/legal/LEGAL.md`](docs/legal/LEGAL.md).
 
 ---
 
 ## 🔗 Documentation & Support
 
 * **Documentation Index:** [`docs/README.md`](docs/README.md)
-* **Legal & Privacy Notice:** [`LEGAL.md`](LEGAL.md)
+* **Legal & Privacy Notice:** [`docs/legal/LEGAL.md`](docs/legal/LEGAL.md)
 
-* **Architecture Guide:** [`ARCHITECTURE.md`](ARCHITECTURE.md)
-* **Threat Model & Security:** [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md) & [`SECURITY.md`](SECURITY.md)
+* **Architecture Guide:** [`docs/OVERVIEW.md`](docs/OVERVIEW.md)
+* **Threat Model & Security:** [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md) & [`SECURITY.md`](.github/SECURITY.md)
 * **Enterprise Adoption:** [`docs/ENTERPRISE-ADOPTION.md`](docs/ENTERPRISE-ADOPTION.md)
 * **CI Integration:** [`docs/CI.md`](docs/CI.md)
 * **MCP Integration Guide:** [`docs/MCP.md`](docs/MCP.md)

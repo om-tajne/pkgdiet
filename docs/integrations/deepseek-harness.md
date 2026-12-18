@@ -29,5 +29,5 @@ Configuration file names and keys differ between tools and versions; check the t
 
 ## Notes
 
-- PkgDiet only reads public npm metadata and OSV.dev advisories and never installs anything. See [LEGAL.md](../../LEGAL.md) for data flows and trademark notices.
+- PkgDiet only reads public npm metadata and OSV.dev advisories and never installs anything. See [LEGAL.md](../legal/LEGAL.md) for data flows and trademark notices.
 - Product names belong to their owners; this guide does not imply endorsement.
