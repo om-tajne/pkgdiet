@@ -58,7 +58,7 @@ test('validatePolicy — same package in blocked and allowed is an error', () =>
 });
 
 test('starter policy template validates against the runtime schema', () => {
-  const template = JSON.parse(readFileSync(new URL('../../../templates/pkgdietrc-default.json', import.meta.url), 'utf8'));
+  const template = JSON.parse(readFileSync(new URL('../../../templates/policies/pkgdietrc-default.json', import.meta.url), 'utf8'));
   const { errors } = validatePolicy({ ...DEFAULT_POLICY, ...template });
   assert.deepEqual(errors, []);
 });

@@ -249,6 +249,7 @@ When your AI coding agent connects to PkgDiet, it gains access to 5 read-only to
 
 ## 🔗 Documentation & Support
 
+* **Documentation Index:** [`docs/README.md`](docs/README.md)
 * **Legal & Privacy Notice:** [`LEGAL.md`](LEGAL.md)
 
 * **Architecture Guide:** [`ARCHITECTURE.md`](ARCHITECTURE.md)

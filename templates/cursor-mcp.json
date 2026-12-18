@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "pkgdiet": {
-      "command": "npx",
-      "args": ["-y", "pkgdiet@2.0.2", "mcp"]
-    }
-  }
-}

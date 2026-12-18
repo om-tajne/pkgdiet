@@ -1,35 +1,48 @@
-# GitHub Copilot Chat Integration
+# GitHub Copilot Integration
 
-You can use the **PkgDiet MCP Server** alongside GitHub Copilot in VS Code to create a **Secure Vibe Coding** environment. This prevents Copilot from hallucinating outdated, deprecated, or vulnerable `npm` packages into your workspace.
+> **Notice:** Configuration generated; live Copilot client validation pending.
 
-## Setup
+## 1. Scope and Supported Client Version
+* **Scope:** Project/Workspace.
+* **Tested Version:** Unverified (requires GitHub Copilot supporting local `.github/mcp.json`).
 
-1. Open your workspace settings in VS Code (`.vscode/settings.json`).
-2. Register the PkgDiet MCP server:
+## 2. Recommended Configuration
 
-\`\`\`json
+### Automatic Setup
+```bash
+npx pkgdiet@2.0.2 agent-setup --agent copilot
+```
+
+### Manual Setup
+Create or update `.github/mcp.json` in the repository root:
+
+```json
 {
-  "github.copilot.mcp.external.servers": {
+  "mcpServers": {
     "pkgdiet": {
       "command": "npx",
-      "args": ["-y", "pkgdiet", "mcp"]
+      "args": ["-y", "pkgdiet@2.0.2", "mcp"]
     }
   }
 }
-\`\`\`
+```
 
-3. Add custom instructions to `.github/copilot-instructions.md` at the root of your workspace:
+Optionally, add repository instructions to `.github/copilot-instructions.md` (or `AGENTS.md` via `agent-setup --agent universal`):
 
-\`\`\`markdown
+```markdown
 # Dependency Hygiene
 
-You are a secure coding assistant. Before suggesting new `npm` packages or generating `package.json` updates, use the `pkgdiet` MCP server's `check_dependency` tool to audit the proposed packages.
+Before recommending, adding, or installing an npm package, call the PkgDiet `check_dependency` MCP tool. Do not install packages with a BLOCK verdict. For WARN, explain the trade-off and prefer a compatible recommended alternative.
+```
 
-1. **NEVER** suggest heavily deprecated packages like `request` or `moment`.
-2. Use modern, native equivalents whenever possible (e.g., native `fetch` over `axios`).
-3. If a dependency scores low on the PkgDiet health check, ask the `suggest_alternative` tool for a better, modern alternative.
-\`\`\`
+## 3. Verification Command
+Restart your IDE and verify the MCP server connects according to GitHub Copilot's local diagnostics or output panels. (Specific UI verification steps are pending live client validation).
 
-## How it works
+## 4. What PkgDiet Can and Cannot Enforce
+* **Can:** Provide standard MCP tool schemas for checking dependencies.
+* **Cannot:** Automatically protect or hard-block Copilot from suggesting bad dependencies. Copilot does not automatically use PkgDiet merely because `.github/mcp.json` exists; the agent must decide to call the tool. Use [CI.md](../CI.md) for hard merge enforcement.
 
-When you ask Copilot Chat to "add a library to make HTTP requests and parse dates", Copilot will seamlessly connect to the PkgDiet server locally. It will evaluate the health of its initial ideas, discover that `moment` is deprecated, and suggest `date-fns` and native `fetch` to you instead—keeping your codebase incredibly lean and secure!
+## 5. Removal / Rollback Instructions
+To remove PkgDiet from GitHub Copilot:
+1. Run `npx pkgdiet@2.0.2 agent-setup --agent copilot --remove` or delete the `pkgdiet` entry from `.github/mcp.json`.
+2. Restart your IDE.

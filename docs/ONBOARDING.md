@@ -10,7 +10,7 @@ Copy the starter policy into the repository root and review it with the team
 that owns dependency security:
 
 ```bash
-cp templates/pkgdietrc-default.json .pkgdietrc.json
+cp templates/policies/pkgdietrc-default.json .pkgdietrc.json
 npx pkgdiet@2.0.2 policy-check
 ```
 
@@ -50,7 +50,7 @@ Copy the reusable instructions into an agent rule file, or use the built-in
 setup command to configure supported clients:
 
 ```bash
-cp templates/pkgdiet.agent-rules.md .cursorrules
+cp templates/agents/pkgdiet.agent-rules.md .cursorrules
 npx pkgdiet@2.0.2 agent-setup --detect
 ```
 

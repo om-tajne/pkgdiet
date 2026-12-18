@@ -95,7 +95,5 @@ export async function runSetupWizard() {
 
   console.log('\nNext steps:');
   console.log('  - Run `npx pkgdiet check <package>` to evaluate deps manually.');
-  if (response.orgType === 'team') {
-  }
   console.log('');
 }

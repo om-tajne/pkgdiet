@@ -11,11 +11,17 @@ By placing `pkgdiet.yml` into your `.github/workflows/` directory, PkgDiet will 
 2. Leave an automated Markdown comment on the PR explaining exactly *why* the package was blocked and suggesting healthier alternatives.
 3. The AI agent that opened the PR can read this comment and autonomously push a fix.
 
+## Available Workflows
+
+- **`pkgdiet.yml`**: Standard pull-request workflow that runs `npx -y pkgdiet@2.0.2 ci` and posts a PR alert comment when issues are found.
+- **`quickstart.yml`**: Minimal zero-config workflow using the reusable `om-tajne/pkgdiet@v2.0.2` GitHub Action.
+- **`org-pkgdiet-workflow.yml`**: Strict organization-wide workflow using `om-tajne/pkgdiet@v2.0.2` without PR commenting.
+
 ## Installation
 
-Simply copy `pkgdiet.yml` to your repository:
+Copy a workflow template into your repository (or run `npx pkgdiet@2.0.2 init`):
 
 ```bash
 mkdir -p .github/workflows
-cp node_modules/pkgdiet/templates/github-actions/pkgdiet.yml .github/workflows/
+cp templates/github-actions/pkgdiet.yml .github/workflows/
 ```

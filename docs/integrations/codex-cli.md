@@ -1,18 +1,37 @@
 # OpenAI Codex CLI Integration
 
-PkgDiet can be integrated directly into the [OpenAI Codex CLI](https://github.com/openai/codex) to act as a dependency guardrail. By registering PkgDiet as a local Skill, Codex will automatically audit npm packages for health, bundle size, and maintenance status before installing them.
+PkgDiet integrates with [OpenAI Codex](https://github.com/openai/codex) via a native `PreToolUse` Node.js install guard, MCP server configuration, and `AGENTS.md` / `.codex/skills` instructions.
 
-## Setup Instructions
+## 1. Scope and Supported Client Version
+* **Scope:** Project (hooks & `AGENTS.md`) or Global (User-level MCP).
+* **Tested Version:** Requires Codex client supporting `PreToolUse` hooks and/or MCP `mcp_servers` TOML configuration. *Configuration paths and commands can vary by release.*
 
-### 1. Create the PkgDiet Skill
-Codex CLI uses the `.codex/skills/` directory to load agent instructions and capabilities.
+## 2. Recommended Configuration
 
-In your project root, create a new directory for the skill:
+### Automatic Setup (PreToolUse Hook — Recommended)
+Configure Codex's `PreToolUse` install guard (`.codex/hooks.json` + `.codex/hooks/pkgdiet-install-guard.mjs`):
+
 ```bash
-mkdir -p .codex/skills/pkgdiet
+npx pkgdiet@2.0.2 agent-setup --agent codex
 ```
 
-Create a file at `.codex/skills/pkgdiet/SKILL.md` and paste the following policy:
+### Manual MCP Registration
+Run the following command to add PkgDiet to your Codex configuration:
+
+```bash
+codex mcp add pkgdiet -- npx -y pkgdiet@2.0.2 mcp
+```
+
+Alternatively, manually edit your `~/.codex/config.toml` (or equivalent location):
+```toml
+[mcp_servers.pkgdiet]
+command = "npx"
+args = ["-y", "pkgdiet@2.0.2", "mcp"]
+```
+*Enterprise Note: Ensure `npx` is in the system PATH. Pin to `@2.0.2` for predictable rollouts.*
+
+### Optional Project Skill
+To add a dedicated Codex skill file at `.codex/skills/pkgdiet/SKILL.md`:
 
 ```markdown
 ---
@@ -30,14 +49,19 @@ You have access to the `pkgdiet` MCP server. Whenever you are about to suggest o
 4. **Handle WARN:** If the verdict is WARN, inform the user of the health score/size impact and ask if they still want to proceed.
 ```
 
-### 2. Connect the MCP Server
-Depending on your Codex CLI configuration, you can expose the PkgDiet MCP server so the `check_dependency` tool is available to the skill. 
-
-Run the server via `npx`:
+## 3. Verification Command
+Verify the MCP server is registered:
 ```bash
-npx -y pkgdiet mcp
+codex mcp list
+codex mcp get pkgdiet
 ```
-*(Refer to the latest Codex CLI documentation for specific flags to attach external MCP servers).*
 
-### 3. Let Codex Code
-When you run `codex`, it will now automatically follow the `pkgdiet-dependency-guardrail` skill. If you ask it to "add a package to fetch HTTP requests," it will intercept requests for outdated packages (like `request`) and intelligently suggest modern equivalents (like `fetch` or `axios`) based on PkgDiet's local heuristics.
+## 4. What PkgDiet Can and Cannot Enforce
+* **Can:** Intercept unpinned, bare, or policy-failing package install commands via the `.codex/hooks/pkgdiet-install-guard.mjs` `PreToolUse` hook, and provide health scores and alternatives via MCP tools.
+* **Cannot:** Guarantee enforcement if hooks are disabled or bypassed outside Codex. CI is required for tamper-resistant merge enforcement (see [CI.md](../CI.md)).
+
+## 5. Removal / Rollback Instructions
+To remove PkgDiet from Codex:
+1. Run `npx pkgdiet@2.0.2 agent-setup --agent codex --remove` (removes `.codex/hooks/` guard).
+2. Run `codex mcp remove pkgdiet` OR remove the `[mcp_servers.pkgdiet]` block from your `config.toml`.
+3. Reload your Codex client.

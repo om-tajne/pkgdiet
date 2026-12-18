@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/om-tajne/pkgdiet/main/packages/core/schema.json",
   "policyVersion": 1,
   "telemetry": false,
   "minHealthScore": 50,

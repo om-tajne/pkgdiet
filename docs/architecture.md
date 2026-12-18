@@ -11,7 +11,7 @@ Technical walkthrough of the monorepo structure, data flow, and module responsib
 ```
 Supported (v2.0.2):
   @pkgdiet/core   — shared business logic library
-  @pkgdiet/mcp    — MCP server (four read-only tools)
+  @pkgdiet/mcp    — MCP server (five read-only tools)
   pkgdiet         — CLI
   GitHub Action   — om-tajne/pkgdiet@v2
 
@@ -28,22 +28,33 @@ Experimental (not part of v2.0.2 release):
 pkgdiet/
 ├── package.json                  ← workspaces: packages/*
 ├── package-lock.json             ← committed; required for npm ci
-├── tsconfig.base.json
+├── tsconfig.json                 ← project references (core, mcp, cli)
+├── tsconfig.base.json            ← shared TypeScript compiler options
 ├── action.yml                    ← GitHub composite action
-├── smithery.yaml                 ← Glama / Smithery MCP registry metadata
+├── server.json                   ← official MCP Registry manifest
+├── smithery.yaml                 ← Smithery MCP directory metadata
+├── glama.json                    ← Glama MCP directory metadata
+├── .claude-plugin/               ← Claude Code plugin manifest
+├── commands/                     ← Claude Code plugin slash commands
+├── hooks/                        ← Claude Code plugin PreToolUse guard
+├── skills/                       ← Agent skill definitions
 ├── .pkgdietrc.json               ← PkgDiet's own policy (dogfooding)
-├── scripts/check-docs.mjs        ← Documentation drift enforcement (56+ checks)
+├── scripts/check-docs.mjs        ← Documentation drift enforcement
+├── templates/                    ← Starter policies, workflows, agent configs
 ├── docs/
-│   ├── ARCHITECTURE.md           ← this file
+│   ├── README.md                 ← Documentation index
+│   ├── architecture.md           ← this file
 │   ├── CI.md                     ← GitHub Action and CLI CI reference
 │   ├── INTEGRATIONS.md           ← agent support matrix
 │   ├── MCP.md                    ← MCP tools reference
 │   ├── POLICY.md                 ← .pkgdietrc.json schema
-├── packages/
-│   ├── core/                     ← @pkgdiet/core
-│   ├── mcp/                      ← @pkgdiet/mcp
-│   ├── cli/                      ← pkgdiet
-│   └── ai-tool/                  ← @pkgdiet/ai-tool (private: true — experimental)
+│   ├── THREAT-MODEL.md           ← threat vectors and data flows
+│   └── integrations/             ← per-agent & CI integration guides
+└── packages/
+    ├── core/                     ← @pkgdiet/core
+    ├── mcp/                      ← @pkgdiet/mcp
+    ├── cli/                      ← pkgdiet
+    └── ai-tool/                  ← @pkgdiet/ai-tool (private: true — experimental)
 ```
 
 ---

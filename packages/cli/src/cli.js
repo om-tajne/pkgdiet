@@ -933,11 +933,3 @@ if (
 }
 
 program.parseAsync().catch(fatal);
-
-
-
-
-
-
-
-

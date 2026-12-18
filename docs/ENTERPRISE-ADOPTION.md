@@ -44,7 +44,7 @@ For individual developers seeking safer AI recommendations:
 ## Universal CI Enforcement
 Even if a company does not enable PkgDiet in its AI agents, the GitHub Action can still enforce policy. This is the strongest universal enforcement layer because it runs at the repository boundary and does not depend on which AI agent a developer uses.
 
-See [templates/org-pkgdiet-workflow.yml](../templates/org-pkgdiet-workflow.yml) for a reusable organizational workflow.
+See [templates/github-actions/org-pkgdiet-workflow.yml](../templates/github-actions/org-pkgdiet-workflow.yml) for a reusable organizational workflow.
 
 ## Policy Management
 A local `.pkgdietrc.json` defines your rules. For company adoption, you must establish:
@@ -52,7 +52,7 @@ A local `.pkgdietrc.json` defines your rules. For company adoption, you must est
 * **How are exceptions approved?** (e.g., PR approvals requiring Security team review).
 * **How are changes reviewed?** (e.g., `CODEOWNERS` protection on `.pkgdietrc.json`).
 
-See [templates/enterprise-pkgdiet-policy.json](../templates/enterprise-pkgdiet-policy.json) for a strict starting point.
+See [templates/policies/enterprise-pkgdiet-policy.json](../templates/policies/enterprise-pkgdiet-policy.json) for a strict starting point.
 
 ## Pilot Acceptance Criteria
 A pilot is successful when:
@@ -78,8 +78,8 @@ Enterprise users need a clear escalation path when PkgDiet flags a necessary dep
 
 ## Client-Specific Integration Guides
 
-* [Codex](CODEX.md)
-* [Claude Code](CLAUDE-CODE.md)
-* [Antigravity](ANTIGRAVITY.md)
-* [Cursor](CURSOR.md)
-* [GitHub Copilot](COPILOT.md)
+* [Codex](integrations/codex-cli.md)
+* [Claude Code](integrations/claude-code.md)
+* [Antigravity](integrations/antigravity.md)
+* [Cursor](integrations/cursor.md)
+* [GitHub Copilot](integrations/github-copilot.md)

@@ -9,7 +9,7 @@ OpenHands supports the Model Context Protocol (MCP) natively through its Agent S
 
 You can configure the PkgDiet server by adding it to your OpenHands workspace configuration or starting it directly via the Agent Canvas UI:
 - **Command:** `npx`
-- **Args:** `-y pkgdiet mcp`
+- **Args:** `-y pkgdiet@2.0.2 mcp`
 
 ### 2. Add the Project Guardrail Skill
 OpenHands utilizes an `.agents/skills` directory to enforce rules and load context. 

@@ -90,7 +90,7 @@ const lines = [
 const next = lines.join('\n');
 
 if (CHECK) {
-  const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+  const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
   if (unreviewed.length) fail(`Unreviewed production licenses: ${unreviewed.map(r => `${r.name} (${r.license})`).join(', ')}`);
   if (current !== next) fail('THIRD_PARTY_NOTICES.md is stale — run: node scripts/generate-third-party-notices.mjs');
   console.log('✓ THIRD_PARTY_NOTICES.md is current and all licenses are permissive.');

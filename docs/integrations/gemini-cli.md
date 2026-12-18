@@ -14,7 +14,7 @@ Open your settings file and add PkgDiet to your MCP servers list:
   "mcpServers": {
     "pkgdiet": {
       "command": "npx",
-      "args": ["-y", "pkgdiet", "mcp"]
+      "args": ["-y", "pkgdiet@2.0.2", "mcp"]
     }
   }
 }

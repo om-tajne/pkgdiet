@@ -6,12 +6,12 @@ PkgDiet can act as a CI/CD gate in your Azure DevOps pipelines to automatically 
 
 Add the following task to your `azure-pipelines.yml` immediately after your dependency installation step (`npm ci`).
 
-\`\`\`yaml
-- script: npx -y pkgdiet ci
+```yaml
+- script: npx -y pkgdiet@2.0.2 ci
   displayName: 'PkgDiet Security & Health Gate'
   env:
     CI: true
-\`\`\`
+```
 
 ## How it works
 

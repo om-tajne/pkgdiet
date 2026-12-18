@@ -10,12 +10,12 @@ To give Cline access to the PkgDiet tools (`check_dependency`, `suggest_alternat
 **For VS Code / JetBrains / Desktop App:**
 Navigate to the MCP Servers tab in the Cline UI and add a new server:
 - **Command:** `npx`
-- **Args:** `-y pkgdiet mcp`
+- **Args:** `-y pkgdiet@2.0.2 mcp`
 
 **For CLI:**
 Run the following command to add the server:
 ```bash
-cline mcp add pkgdiet npx -y pkgdiet mcp
+cline mcp add pkgdiet npx -y pkgdiet@2.0.2 mcp
 ```
 
 ### 2. Add the Project Rules

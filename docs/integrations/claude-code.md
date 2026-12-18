@@ -1,34 +1,52 @@
 # Claude Code Integration
 
-PkgDiet can be used natively within [Claude Code](https://github.com/anthropics/claude-code) as an MCP (Model Context Protocol) server. This provides Claude with the ability to automatically check npm packages for health, bundle size, and deprecation *before* it tries to install them, preventing AI hallucination of bad packages.
+PkgDiet integrates with [Claude Code](https://github.com/anthropics/claude-code) via an MCP server, native `PreToolUse` install hooks, advisory rules, or the bundled Claude Code plugin.
 
-## Setup Instructions
+## 1. Scope and Supported Client Version
+* **Scope:** User (Global), Project (Shared), or Managed Organization.
+* **Tested Version:** Claude Code >= 0.2.29 (verify organization-managed capabilities for your specific enterprise tier).
 
-### 1. Register the MCP Server
-Run the following command inside your project directory to add the PkgDiet MCP server to Claude Code:
+## 2. Recommended Configuration
+
+### Automatic Setup (Recommended)
+Run `agent-setup` to configure the `PreToolUse` install guard (`.claude/settings.json` + `.claude/hooks/pkgdiet-install-guard.sh`), `CLAUDE.md`, and register the MCP server:
 
 ```bash
-claude mcp add pkgdiet npx -y pkgdiet mcp
+npx pkgdiet@2.0.2 agent-setup --agent claude-code
 ```
 
-### 2. Add the Dependency Guardrail Skill
-Claude Code uses `SKILL.md` files or custom commands to define agent boundaries. Create a file at `.claude/commands/pkgdiet-guardrail.md` (or in your global `~/.claude/` directory) and paste the following policy:
+### Or Install as a Claude Code Plugin
+Install directly from GitHub to load bundled MCP tools, slash commands (`/pkgdiet:check`, `/pkgdiet:audit`), skill definitions, and `PreToolUse` hooks:
 
-```markdown
----
-name: pkgdiet-dependency-guardrail
-description: Prevents Claude from installing deprecated or unhealthy npm packages by enforcing pre-install checks.
----
-
-# Dependency Management Policy
-
-You have access to the `pkgdiet` MCP server. Whenever you are about to suggest or run an `npm install`, `yarn add`, or `pnpm add` command, you MUST follow these rules:
-
-1. **Pre-Check:** Call the `check_dependency` tool on every package you intend to install.
-2. **Handle ALLOW:** If the verdict is ALLOW, you may proceed with the installation.
-3. **Handle BLOCK:** If the verdict is BLOCK, you MUST NOT install the package. Call the `suggest_alternative` tool to find a modern replacement, and ask the user for permission to install the replacement instead.
-4. **Handle WARN:** If the verdict is WARN, inform the user of the health score/size impact and ask if they still want to proceed.
+```bash
+/plugin install github:om-tajne/pkgdiet
 ```
 
-### 3. Start Vibe Coding
-Simply launch `claude` in your terminal. Whenever Claude attempts to add a new package to your project, it will automatically query PkgDiet first, ensuring you never silently accumulate technical debt.
+### Manual MCP Registration
+**For Project-scoped rollout (recommended for repositories):**
+```bash
+claude mcp add --scope project pkgdiet -- npx -y pkgdiet@2.0.2 mcp
+```
+
+**For User-scoped rollout (developer machine):**
+```bash
+claude mcp add --scope user pkgdiet -- npx -y pkgdiet@2.0.2 mcp
+```
+
+*Organization administrators should deploy the server using Anthropic's supported managed-MCP mechanism for their tier.*
+
+## 3. Verification Command
+Verify the tool is available to Claude:
+```bash
+claude mcp list
+```
+
+## 4. What PkgDiet Can and Cannot Enforce
+* **Can:** Supply Claude Code with real-time dependency verdicts (`ALLOW`/`WARN`/`BLOCK`) and curated alternatives via MCP, and intercept `npm`/`pnpm`/`yarn`/`bun` install commands via the `PreToolUse` bash hook (exit code 2).
+* **Cannot:** Prevent a developer from disabling hooks or running `npm install` manually outside Claude Code. True merge enforcement requires the PkgDiet GitHub Action in your CI pipeline (see [CI.md](../CI.md)).
+
+## 5. Removal / Rollback Instructions
+To remove PkgDiet from Claude Code:
+1. Run `npx pkgdiet@2.0.2 agent-setup --agent claude-code --remove` (or `claude mcp remove pkgdiet --scope project`).
+2. Alternatively, remove the `pkgdiet` entry from the relevant `claude.json` / `.claude/settings.json` file.
+3. Restart the Claude Code session.

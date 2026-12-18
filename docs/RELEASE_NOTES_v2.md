@@ -28,11 +28,11 @@ npx -y pkgdiet@2.0.2 setup
 ```
 
 ## 📝 Integration Guides
-- [Anthropic Claude Code](CLAUDE-CODE.md)
-- [OpenAI Codex](CODEX.md)
-- [Google Antigravity](ANTIGRAVITY.md)
-- [Cursor](CURSOR.md)
-- [GitHub Copilot](COPILOT.md)
+- [Anthropic Claude Code](integrations/claude-code.md)
+- [OpenAI Codex](integrations/codex-cli.md)
+- [Google Antigravity](integrations/antigravity.md)
+- [Cursor](integrations/cursor.md)
+- [GitHub Copilot](integrations/github-copilot.md)
 
 ---
 *Note: PkgDiet relies on the public npm registry for metadata. Ensure you have network access or configure your internal proxy via standard `.npmrc` mechanisms.*
